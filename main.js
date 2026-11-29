@@ -670,12 +670,15 @@ async function imprimirPedido(pedido) {
         </div>
 
         ${itensHtml}
+          ${renderLoyaltyRewardHtml(pedido)}
         ${enderecoHtml}
         ${observacaoHtml}
         ${totalHtml}
         ${pagamentoHtml}
 
-        <div class="footer">Obrigado pela preferência!</div>
+        ${renderLoyaltyStatusHtml(pedido)}
+
+          <div class="footer">Obrigado pela preferência!</div>
       </body>
       </html>
     `;
