@@ -2,6 +2,7 @@ const { app, Tray, Menu, nativeImage, dialog, BrowserWindow, ipcMain } = require
 const { autoUpdater } = require('electron-updater');
 const { createAutoUpdate } = require('./auto-update');
 const { createPrintJobs } = require('./print-jobs');
+const { renderLoyaltyRewardHtml, renderLoyaltyStatusHtml } = require('./loyalty-lines');
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 const { io } = require('socket.io-client');
 const { execSync } = require('child_process');
