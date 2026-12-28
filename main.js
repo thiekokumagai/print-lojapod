@@ -453,11 +453,12 @@ async function imprimirPedido(pedido) {
         // Se for combo, listar componentes detalhados para separação e conferência
         const isCombo = item.isCombo || (item.comboSnapshot && item.comboSnapshot.items);
         if (isCombo && item.comboSnapshot && Array.isArray(item.comboSnapshot.items)) {
-          nomeFormatado += `<div style="font-size: 11px; padding-left: 8px; margin-top: 2px; color: #333;">`;
+          // Mesma fonte e cor do nome do combo: cinza (#333) sai apagado na impressora térmica
+          nomeFormatado += `<div class="combo-components" style="padding-left: ${is58mm ? '4px' : '8px'}; margin-top: 2px;">`;
           item.comboSnapshot.items.forEach(comp => {
             const compQtd = (comp.quantity || 1) * qtd;
-            const compNome = comp.productName || 'Produto';
-            const compVar = comp.variation ? ` (${comp.variation})` : '';
+            const compNome = escapeHtml(comp.productName || 'Produto');
+            const compVar = comp.variation ? ` (${escapeHtml(comp.variation)})` : '';
             nomeFormatado += `• ${compQtd}x ${compNome}${compVar}<br/>`;
           });
           nomeFormatado += `</div>`;
